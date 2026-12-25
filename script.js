@@ -45,12 +45,29 @@ const screen = document.querySelector(`#screen`);
 const cancel = document.querySelector(`#cancel`);
 const remove = document.querySelector(`#delete`);
 const decimal = document.querySelector(`#decimal`);
-const equals = document.querySelector(`#equal`);
 const numbers = document.querySelectorAll(`.numbers`)
+const equals = document.querySelector(`#equal`);
+const allButtons = document.querySelectorAll(`button`);
+
+cancel.addEventListener(`click`, (event) => {
+    clearScreen();
+});
+
+remove.addEventListener(`click`, (event) => {
+    if(screen.textContent.length > 0){
+        screen.textContent = screen.textContent.slice(0, -1);
+        console.log("ClearScreen")
+    }
+});
 
 numbers.forEach((btn) => {
     btn.addEventListener(`click`, (event) => {
         const html = event.currentTarget.innerHTML;
+        screen.textContent = screen.textContent + btn.textContent;
         console.log(html)
     });
 })
+
+equals.addEventListener(`click`, (event) => {
+    performOperation();
+});
