@@ -4,7 +4,7 @@ Math Operators
 ================== */
 
 function add(a, b) {
-return a + b;
+    return a + b;
 }
 
 function subtract(a, b) {
@@ -28,13 +28,14 @@ let shouldResetScreen = false;
 function operate(operation, a, b) {
     switch (operation) {
         case "+":
-            return add(a,b);
+            return Math.round(add(a,b) * 1000) / 1000;
         case "-":
-            return subtract(a,b);
+            return Math.round(subtract(a,b) * 1000) / 1000;
         case "*":
-            return multiply(a,b);
+            return Math.round(multiply(a,b) * 1000) / 1000;
         case "/":
-            return divide(a,b);
+            if(b===0) return "ERROR";
+            return Math.round(divide(a,b) * 1000) / 1000;
         default:
             return ""
     }
@@ -56,7 +57,7 @@ cancel.addEventListener(`click`, (event) => {
 });
 
 remove.addEventListener(`click`, (event) => {
-    if(screen.textContent.length > 0){
+    if(screen.textContent.length > 0 && screen.textContent != "ERROR"){
         screen.textContent = screen.textContent.slice(0, -1);
         console.log("delete");
     }
@@ -75,12 +76,13 @@ decimal.addEventListener(`click`, (event) => {
 });
 
 equals.addEventListener(`click`, (event) => {
-    performOperation();
-
+    if(screen.textContent === "") return;
+    screen.textContent = performOperation();
 });
 
 numbers.forEach((btn) => {
     btn.addEventListener(`click`, (event) => {
+        if(screen.textContent === "ERROR") clearScreen();
         console.log(btn.textContent);
         if (shouldResetScreen) {
             screen.textContent = "";
@@ -92,9 +94,9 @@ numbers.forEach((btn) => {
 
 allOperands.forEach((btn) => {
     btn.addEventListener(`click`, (event) => {
-
+        if(screen.textContent === "" || screen.textContent === "ERROR") return;
         if (firstNum && operator && !shouldResetScreen) {
-            performOperation();
+            screen.textContent = performOperation();
         }
         firstNum = screen.textContent;
         operator = btn.textContent;
@@ -110,5 +112,13 @@ function clearScreen() {
 }
 
 function performOperation() {
-
+    if(firstNum === "" || operator === "") {
+        return screen.textContent;
+    }
+    secondNum = screen.textContent;
+    console.log("calling operate..");
+    console.log(`${firstNum} ${operator} ${secondNum}`);
+    const result = operate(operator, Number(firstNum), Number(secondNum));
+    clearScreen();
+    return result;
 }
