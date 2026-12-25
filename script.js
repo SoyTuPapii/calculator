@@ -24,16 +24,14 @@ let firstNum = "";
 let operator = "";
 let secondNum = "";
 
-function operate(opperation, a, b) {
-    switch (opperation) {
+function operate(operation, a, b) {
+    switch (operation) {
         case "+":
             return add(a,b);
         case "-":
             return subtract(a,b);
-        case "x":
         case "*":
             return multiply(a,b);
-        case "÷":
         case "/":
             return divide(a,b);
         default:
