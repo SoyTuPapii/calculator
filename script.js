@@ -38,3 +38,19 @@ function operate(operation, a, b) {
             return ""
     }
 }
+
+// Button opertaions
+
+const screen = document.querySelector(`#screen`);
+const cancel = document.querySelector(`#cancel`);
+const remove = document.querySelector(`#delete`);
+const decimal = document.querySelector(`#decimal`);
+const equals = document.querySelector(`#equal`);
+const numbers = document.querySelectorAll(`.numbers`)
+
+numbers.forEach((btn) => {
+    btn.addEventListener(`click`, (event) => {
+        const html = event.currentTarget.innerHTML;
+        console.log(html)
+    });
+})
