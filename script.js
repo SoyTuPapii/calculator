@@ -57,10 +57,12 @@ cancel.addEventListener(`click`, (event) => {
 });
 
 remove.addEventListener(`click`, (event) => {
-    if(screen.textContent.length > 0 && screen.textContent != "ERROR"){
+    if(screen.textContent.length > 1 && screen.textContent != "ERROR"){
         screen.textContent = screen.textContent.slice(0, -1);
         console.log("delete");
     }
+    else if(screen.textContent.length === 1) 
+        screen.textContent = "0";
 });
 
 decimal.addEventListener(`click`, (event) => {
@@ -82,13 +84,15 @@ equals.addEventListener(`click`, (event) => {
 
 numbers.forEach((btn) => {
     btn.addEventListener(`click`, (event) => {
-        if(screen.textContent === "ERROR") clearScreen();
         console.log(btn.textContent);
-        if (shouldResetScreen) {
-            screen.textContent = "";
+        if(screen.textContent === "ERROR") clearScreen();
+        else if (shouldResetScreen) {
+            screen.textContent = "0";
             shouldResetScreen = false;
         }
-        screen.textContent = screen.textContent + btn.textContent;
+        if(screen.textContent === "0" && btn.textContent === "0") return;
+        if(screen.textContent === "0") screen.textContent = btn.textContent;
+        else screen.textContent = screen.textContent + btn.textContent;
     });
 })
 
@@ -108,7 +112,7 @@ function clearScreen() {
     firstNum = "";
     operator = "";
     secondNum = "";
-    screen.textContent = "";
+    screen.textContent = "0";
 }
 
 function performOperation() {
